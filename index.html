@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simulación MUA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Simulación MUA — Movimiento Uniformemente Acelerado</h1>
+    </header>
+
+    <div class="card">
+      <div class="controls">
+        <div>
+          <label>Velocidad inicial v₀ (m/s)</label><br>
+          <input id="v0" type="number" value="0" step="0.1">
+        </div>
+        <div>
+          <label>Aceleración a (m/s²)</label><br>
+          <input id="a" type="number" value="1" step="0.1">
+        </div>
+        <div>
+          <label>Tiempo total (s)</label><br>
+          <input id="tTotal" type="number" value="10" step="0.1">
+        </div>
+
+        <div class="row" style="margin-left:auto">
+          <button id="play">▶︎ Play</button>
+          <button id="pause">⏸ Pause</button>
+          <button id="reset">⟲ Reset</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="scene" width="700" height="180"></canvas>
+
+        <div class="info">
+          <div class="stat"><strong>t</strong>: <span id="tDisplay">0.00</span> s</div>
+          <div class="stat"><strong>x (posición)</strong>: <span id="xDisplay">0.00</span> m</div>
+          <div class="stat"><strong>v (velocidad)</strong>: <span id="vDisplay">0.00</span> m/s</div>
+          <div class="stat"><strong>a (aceleración)</strong>: <span id="aDisplay">1.00</span> m/s²</div>
+
+          <div class="eq">
+            x(t) = x₀ + v₀·t + 0.5·a·t² <br>
+            v(t) = v₀ + a·t
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <canvas id="plot" width="940" height="140"></canvas>
+      </div>
+
+      <footer>Instrucciones: ajusta v₀ y a, pulsa Play.</footer>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
